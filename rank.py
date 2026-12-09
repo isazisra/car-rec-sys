@@ -8,6 +8,7 @@ KENMORE = (47.7528, -122.2472)
 R = 6371e3
 METERS_PER_MILE = 1609.344
 
+compact_fields = ["year", "make", "model"]
 display_fields = [
     "year",
     "make",
@@ -148,16 +149,16 @@ def format_val(field, val):
         return s[:22] + ".." if len(s) > 24 else s
     return str(val)
 
-def print_table(results):
+def print_table(results, fields):
     if not results:
         print("\nNo matching cars found.\n")
         return
 
-    headers = ["ID", "Score", "Dist(mi)"] + display_fields
+    headers = ["ID", "Score", "Dist(mi)"] + fields
     rows = []
     for s, idx, car in results:
         dist_mi = f"{car['distance'] / METERS_PER_MILE:.1f}"
-        row = [str(idx), f"{s:.3f}", dist_mi] + [format_val(f, car.get(f)) for f in display_fields]
+        row = [str(idx), f"{s:.3f}", dist_mi] + [format_val(f, car.get(f)) for f in fields]
         rows.append(row)
 
     widths = [max(len(h), *(len(r[i]) for r in rows)) for i, h in enumerate(headers)]
@@ -188,6 +189,8 @@ def main():
         mode = input("Select mode - [1] Ranking or [2] Similar cars (or 'q' to quit): ").strip().lower()
         if mode == "q":
             break
+        display_choice = input("Display mode - [1] Default or [2] Compact (default 1): ").strip()
+        fields = compact_fields if display_choice == "2" else display_fields
 
         size = int(input("Enter number of results (pos int): "))
 
@@ -200,7 +203,7 @@ def main():
             hard_filters = prompt_hard_filters()
             pref = np.array([weights[f] for f in SOFT])
             results = rank(pref, size, weights, hard_filters)
-            print_table(results)
+            print_table(results, fields)
 
         elif mode == "2":
             target_id = int(input("Enter target car ID: "))
@@ -216,7 +219,7 @@ def main():
             target_vec = build_feature_vector(target_car, default_weights)
             results = rank(target_vec, size, default_weights, hard_filters, exclude_id=target_id)
             print("Similar Cars:")
-            print_table(results)
+            print_table(results, fields)
 
 if __name__ == "__main__":
     main()
