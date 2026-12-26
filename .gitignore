@@ -1,5 +1,4 @@
 data/*
-!data/*.tar.xz
 !.gitignore
 
 __pycache__/

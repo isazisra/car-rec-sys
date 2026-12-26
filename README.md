@@ -1,13 +1,9 @@
 Hi! To run project, clone repo, extract data from 
 ./data/clean.tar.xz archive, then run rank.py.
 
-381 Project
-
-We seek to create a car recommendation system that
+made a car recommendation system that
 receives certain user preferences and outputs a ranking
-of static car data. To do this, we need to eventually
-do the following:
-
+of static car data. 
     Obtain data containing several features, including:
         location (for calculating distance),
         price / TCO,
@@ -27,12 +23,7 @@ do the following:
     Make model implementing strategies, and output
     results in a legible format.
 
-Data is from visor.vin (make,vin,used/new,price,location,miles),
-https://visor.vin/search/listings?geo_origin_kind=postal_code&geo_origin_country=US&geo_origin_value=%2298028%22&geo_mode=radius&geo_distance_value=200&geo_distance_unit=mi&q=kenmore&q_by=place&price_max=60000&miles_max=75000
-
-NHTSA for technical specs,
-
-fuelefficiency.gov for mpg stats.
-
+used visor, nhtsa, fuelefficiency.gov
+pretty uninspired tbh
 Resources: recommendation systems (wikipedia), netflix 
 problem.
